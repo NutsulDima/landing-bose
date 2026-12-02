@@ -1,0 +1,11 @@
+// Utilities are in the last layer, so they win over any component rule,
+// even a component selector with higher specificity.
+@layer utilities {
+  .text-left {
+    text-align: left;
+  }
+
+  .text-center {
+    text-align: center;
+  }
+}

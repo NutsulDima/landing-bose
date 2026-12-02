@@ -1,0 +1,23 @@
+@use '../abstracts' as *;
+
+@layer layout {
+  // The page: sections are separated by the same vertical gap (set here, not in the sections).
+  .page {
+    &__main {
+      display: block;
+    }
+
+    &__section {
+      margin-top: var(--section-gap);
+
+      // the first section after the hero: 64px on mobile, the usual gap from the tablet up
+      &--intro {
+        margin-top: 64px;
+
+        @include mq(md) {
+          margin-top: var(--section-gap);
+        }
+      }
+    }
+  }
+}

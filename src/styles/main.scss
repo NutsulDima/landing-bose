@@ -1,0 +1,8 @@
+// Single entry point of the styles (linked in layouts/main.pug).
+// BEM + @layer: every partial wraps its rules in the layer of its folder.
+@use 'layers';
+@use 'reset';
+@use 'base';
+@use 'layout';
+@use 'components';
+@use 'utilities';

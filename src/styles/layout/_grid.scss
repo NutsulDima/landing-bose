@@ -1,0 +1,37 @@
+@use '../abstracts' as *;
+
+// Modular grid of the layout: 2 / 6 / 12 columns, the gutter and the margins come from the
+// tokens (see $scale). Children are placed by columns: grid-column: 4 / span 6.
+@layer layout {
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--grid-margin);
+
+    // Debug mode: <div class="grid grid--debug"> highlights the columns to compare with Figma.
+    &--debug {
+      --column: calc((100% - (var(--grid-columns) - 1) * var(--grid-gutter)) / var(--grid-columns));
+
+      position: relative;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0 var(--grid-margin);
+        z-index: 100;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+          to right,
+          rgb(252 70 70 / 15%) 0,
+          rgb(252 70 70 / 15%) var(--column),
+          transparent var(--column),
+          transparent calc(var(--column) + var(--grid-gutter))
+        );
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+// Design tokens as CSS custom properties: colours, fonts, durations and the values
+// that change with the screen width (the grid, the sizes of the header, the hero, ...).
+@layer base {
+  :root {
+    @include tokens($colors, 'color-');
+    @include tokens($fonts, 'font-');
+    @include tokens($durations, 'duration-');
+    @include tokens(map.get($scale, 'sm'));
+
+    --container-max: #{$container-max};
+
+    @include mq(md) {
+      @include tokens(map.get($scale, 'md'));
+    }
+
+    @include mq(lg) {
+      @include tokens(map.get($scale, 'lg'));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      --duration-fast: 0.01ms;
+      --duration-base: 0.01ms;
+    }
+  }
+}

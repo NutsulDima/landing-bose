@@ -1,0 +1,55 @@
+@use 'sass:list';
+@use 'breakpoints' as *;
+
+// Hides an element visually but keeps it available for screen readers.
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin focus-ring($color: var(--color-text), $offset: 4px) {
+  outline: 2px solid $color;
+  outline-offset: $offset;
+}
+
+// Prints a map as CSS custom properties: tokens((a: 1), 'x-') -> --x-a: 1;
+@mixin tokens($map, $prefix: '') {
+  @each $name, $value in $map {
+    --#{$prefix}#{$name}: #{$value};
+  }
+}
+
+// Crop of a photo inside its box: width/height/left/top in percent of the box (taken from Figma).
+@mixin crop($values) {
+  --crop-w: #{list.nth($values, 1)};
+  --crop-h: #{list.nth($values, 2)};
+  --crop-x: #{list.nth($values, 3)};
+  --crop-y: #{list.nth($values, 4)};
+}
+
+// Position of a section heading in the grid: full width on mobile, 4 of 6 columns on the tablet
+// (offset by one column) and 6 of 12 columns on the desktop (offset by three columns).
+@mixin title-columns {
+  grid-column: 1 / -1;
+
+  @include mq(md) {
+    grid-column: 2 / span 4;
+  }
+
+  @include mq(lg) {
+    grid-column: 4 / span 6;
+  }
+}

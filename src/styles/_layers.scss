@@ -1,0 +1,4 @@
+// The order of the cascade layers is declared once, here. @use rules are emitted in order,
+// so this file must stay the first @use in main.scss.
+// Later layers win over earlier ones regardless of selector specificity.
+@layer reset, base, layout, components, utilities;

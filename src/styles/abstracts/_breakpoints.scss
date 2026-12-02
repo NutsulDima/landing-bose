@@ -1,0 +1,18 @@
+@use 'sass:map';
+
+// Mobile first: 320px is the base, breakpoints only add rules from `min-width` up.
+// 744px and 1260px are the widths of the tablet and desktop frames in the Figma layout.
+$breakpoints: (
+  'md': 744px,
+  'lg': 1260px,
+);
+
+@mixin mq($bp) {
+  @if not map.has-key($breakpoints, $bp) {
+    @error 'Unknown breakpoint "#{$bp}". Available: #{map.keys($breakpoints)}';
+  }
+
+  @media (min-width: map.get($breakpoints, $bp)) {
+    @content;
+  }
+}

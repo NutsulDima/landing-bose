@@ -1,0 +1,85 @@
+@use 'functions' as *;
+
+// Design tokens taken from the Figma layout (Dev Mode). They are printed as CSS custom
+// properties in base/_root.scss, so components only use var(--...).
+
+$colors: (
+  'text': #292929,
+  'text-soft': #3e3e3e,
+  'label': #9fadc2,
+  'white': #fff,
+  'field': #f8f8fa,
+  'field-placeholder': #7e7e83,
+  'field-border-hover': #d5d7de,
+  'button-pressed': #111,
+  'menu': #e8eff9,
+  'error': #fc4646,
+);
+$fonts: (
+  'body': 'Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif',
+);
+$durations: (
+  'fast': 0.15s,
+  'base': 0.25s,
+);
+
+// Max width of the page (the 1260px frame); content is 1020px wide inside the 120px margins.
+$container-max: 1260px;
+
+// Values that change with the screen width: 320 / 744 / 1260 frames.
+$scale: (
+  'sm': (
+    'grid-columns': 2,
+    'grid-gutter': 20px,
+    'grid-margin': 20px,
+    'header-h': 72px,
+    'logo-w': 125px,
+    'logo-h': 16px,
+    'icon-size': 24px,
+    'header-gap': 24px,
+    'hero-h': 568px,
+    'hero-pad': 40px,
+    'hero-gap': 16px,
+    'waves-w': 48px,
+    'waves-h': 58px,
+    'fs-h1': rem(32),
+    'fs-title': rem(32),
+    'fs-category': rem(16),
+    'section-gap': 96px,
+    'title-gap': 48px,
+    'block-gap': 40px,
+    'banner-h': 200px,
+  ),
+  'md': (
+    'grid-columns': 6,
+    'grid-gutter': 24px,
+    'grid-margin': 72px,
+    'header-h': 96px,
+    'logo-w': 188px,
+    'logo-h': 24px,
+    'icon-size': 32px,
+    'header-gap': 32px,
+    'hero-h': 992px,
+    'hero-pad': 64px,
+    'hero-gap': 40px,
+    'waves-w': 63px,
+    'waves-h': 76px,
+    'fs-h1': rem(40),
+    'fs-title': rem(40),
+    'fs-category': rem(24),
+    'section-gap': 120px,
+    'title-gap': 64px,
+    'block-gap': 64px,
+    'banner-h': 400px,
+  ),
+  'lg': (
+    'grid-columns': 12,
+    'grid-gutter': 24px,
+    'grid-margin': 120px,
+    'hero-h': 720px,
+    'hero-gap': 32px,
+    'fs-h1': rem(48),
+    'fs-title': rem(48),
+    'banner-h': 460px,
+  ),
+);
