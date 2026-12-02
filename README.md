@@ -127,9 +127,4 @@ scripts/        fetch-figma-assets.mjs, images.mjs
 - PageSpeed Insights, mobile: ![mobile](docs/pagespeed-mobile.png)
 - PageSpeed Insights, desktop: ![desktop](docs/pagespeed-desktop.png)
 
-## Відмінності та припущення
 
-- Gutter 744-макета в Info-фреймі вказано 64 px, але прямокутники сітки в макеті мають 24 px — використано 24 px.
-- Прихований шар Layer 51 у макеті проігноровано.
-- Логотип у Figma растровий, тому підключений як зображення, а не SVG.
-- Посилання «View all» веде на `#categories`.
