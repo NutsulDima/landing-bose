@@ -1,0 +1,6 @@
+dist
+node_modules
+package-lock.json
+src/data/images-manifest.pug
+src/includes/sprite.svg
+images-src
