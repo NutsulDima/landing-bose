@@ -1,0 +1,23 @@
+//- Responsive image: AVIF and WebP sources with a JPEG fallback.
+//- +picture(name, alt, { sizes, eager, class, art: [{ media, name }] })
+//- Files are created by `npm run images` as <name>-<width>.<avif|webp|jpg>;
+//- widths and the original size come from imageManifest (data/images-manifest.pug).
+mixin picture(name, alt, opts)
+  -
+    const o = opts || {}
+    const dir = '/src/assets/images'
+    const sizes = o.sizes || '100vw'
+    const info = (file) => imageManifest[file]
+    const srcset = (file, ext) => info(file).widths.map((w) => `${dir}/${file}-${w}.${ext} ${w}w`).join(', ')
+    const fallbackExt = (file) => info(file).fallback || 'jpg'
+    const fallback = (file) => `${dir}/${file}-${info(file).widths[info(file).widths.length - 1]}.${fallbackExt(file)}`
+  if info(name)
+    picture
+      //- art direction: another file for a wider screen (the first matching <source> wins)
+      each art in o.art || []
+        each ext in ['avif', 'webp']
+          source(type=`image/${ext}`, media=art.media, srcset=srcset(art.name, ext), sizes=sizes)
+        source(type=`image/${fallbackExt(art.name) === 'png' ? 'png' : 'jpeg'}`, media=art.media, srcset=srcset(art.name, fallbackExt(art.name)), sizes=sizes)
+      each ext in ['avif', 'webp']
+        source(type=`image/${ext}`, srcset=srcset(name, ext), sizes=sizes)
+      img(class=o.class, src=fallback(name), srcset=srcset(name, fallbackExt(name)), sizes=sizes, alt=alt, width=info(name).width, height=info(name).height, loading=o.eager ? undefined : 'lazy', fetchpriority=o.eager ? 'high' : undefined, decoding='async')

@@ -1,0 +1,5 @@
+//- SVG icon from the sprite (includes/sprite.svg); the colour comes from currentColor.
+//- +icon('phone-call')(class='burger__icon')
+mixin icon(name)
+  svg.icon(aria-hidden='true', focusable='false')&attributes(attributes)
+    use(href=`#icon-${name}`)

@@ -1,0 +1,13 @@
+//- Header over the hero: logo on the left, phone and menu links on the right.
+//- The phone number appears on hover, the burger icon changes (see "Header Hovers" in the layout).
+header.header#top
+  .header__inner.grid
+    a.logo.header__logo(href='#top', aria-label='Bose, back to the top')
+      +picture('logo', '', { class: 'logo__img', sizes: '188px', eager: true })
+    .header__actions
+      a.phone-link(href=site.phoneHref, aria-label='Call us')
+        span.phone-link__number= site.phoneHover
+        +icon('phone-call')(class='phone-link__icon')
+      a.burger(href='#menu', aria-label='Open menu')
+        +icon('burger-menu')(class='burger__icon burger__icon--default')
+        +icon('burger-menu-hover')(class='burger__icon burger__icon--hover')

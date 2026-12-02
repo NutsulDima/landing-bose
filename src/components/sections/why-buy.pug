@@ -1,0 +1,8 @@
+section.why-buy.page__section#how-to-buy(aria-labelledby='why-buy-title')
+  .grid
+    +section-title(whyBuy.title, { class: 'text-left why-buy__title', id: 'why-buy-title' })
+    .why-buy__text
+      ul.benefits
+        each benefit in whyBuy.benefits
+          li.benefits__item= benefit
+      p.why-buy__paragraph= whyBuy.text

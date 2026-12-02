@@ -1,0 +1,9 @@
+//- Primary button: a link when `href` is given, otherwise a <button>.
+//- +button('View all', { href: '#categories', class: 'categories__more' })
+mixin button(label, opts)
+  -
+    const o = opts || {}
+  if o.href
+    a.button(class=o.class, href=o.href)= label
+  else
+    button.button(class=o.class, type=o.type || 'button')= label

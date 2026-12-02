@@ -1,0 +1,9 @@
+//- A photo in a box. The crop of the photo comes from the CSS modifier photo--<crop>
+//- (see abstracts/_crops.scss); `blend` multiplies the photo with the white page background.
+//- opts: crop, class (a mix with the parent block), blend, plus the picture options.
+mixin photo(name, alt, opts)
+  -
+    const o = opts || {}
+    const imgClass = o.blend ? 'photo__img photo__img--multiply' : 'photo__img'
+  div(class=['photo', `photo--${o.crop || name}`, o.class])
+    +picture(name, alt, Object.assign({}, o, { class: imgClass }))

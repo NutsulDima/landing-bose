@@ -1,0 +1,64 @@
+//- Product categories (the asymmetric gallery). `shape` decides the width of the photo:
+//- wide = 8 of 12 columns (4 of 6 on tablet), narrow = 4 of 12 (2 of 6); on mobile both take 1 column.
+//- `art` swaps the file for the wider frames (art direction); other photos are cropped with CSS.
+-
+  const categorySizes = '(min-width: 1260px) 700px, (min-width: 744px) 460px, 330px'
+
+  const categories = [
+    {
+      title: 'Headphones & earbuds',
+      photos: [
+        {
+          name: 'headphones-wide-sm',
+          crop: 'headphones-wide',
+          shape: 'wide',
+          blend: true,
+          art: [
+            { media: '(min-width: 1260px)', name: 'headphones-wide-lg' },
+            { media: '(min-width: 744px)', name: 'headphones-wide-md' },
+          ],
+          alt: 'Woman smiling while wearing wireless earbuds',
+        },
+        {
+          name: 'headphones-narrow',
+          crop: 'headphones-narrow',
+          shape: 'narrow',
+          alt: 'Woman in over-ear headphones taking a photo with a camera',
+        },
+      ],
+    },
+    {
+      title: 'Speakers',
+      photos: [
+        {
+          name: 'speakers-wide',
+          crop: 'speakers-wide',
+          shape: 'wide',
+          alt: 'Person holding a blue portable speaker outdoors',
+        },
+        {
+          name: 'speakers-narrow',
+          crop: 'speakers-narrow',
+          shape: 'narrow',
+          alt: 'Blue portable speaker on a wall by the street',
+        },
+      ],
+    },
+    {
+      title: 'Audio sunglasses',
+      photos: [
+        {
+          name: 'sunglasses-narrow',
+          crop: 'sunglasses-narrow',
+          shape: 'narrow',
+          alt: 'Smiling man wearing audio sunglasses with blue lenses',
+        },
+        {
+          name: 'sunglasses-wide',
+          crop: 'sunglasses-wide',
+          shape: 'wide',
+          alt: 'Woman wearing audio sunglasses in front of green cactus leaves',
+        },
+      ],
+    },
+  ]

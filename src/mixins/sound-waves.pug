@@ -1,0 +1,5 @@
+//- The "sound waves" icon of the hero: 11 bars drawn from data/hero.pug
+mixin sound-waves(bars)
+  svg.sound-waves(viewBox='0 0 63 76', aria-hidden='true', focusable='false')&attributes(attributes)
+    each bar in bars
+      rect(x=bar[0], y=bar[1], width='3', height=bar[2], rx='2')

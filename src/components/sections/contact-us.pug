@@ -1,0 +1,25 @@
+section.contact-us.page__section#contacts(aria-labelledby='contact-title')
+  .grid
+    +section-title('Contact us', { class: 'contact-us__title', id: 'contact-title' })
+    //- no server: the form action is a stub (#contacts)
+    form.contact-us__form(action='#contacts', method='get')
+      each field in formFields
+        +field(field, 'contact-us__field')
+      +button('Send', { type: 'submit', class: 'contact-us__submit' })
+    dl.contacts.contact-us__details
+      .contacts__item
+        dt.contacts__label Phone
+        dd.contacts__value
+          a.contacts__link(href=site.phoneHref)= site.phone
+      .contacts__item
+        dt.contacts__label Email
+        dd.contacts__value
+          a.contacts__link(href=site.emailHref)= site.email
+      .contacts__item
+        dt.contacts__label Address
+        dd.contacts__value
+          address.contacts__address
+            each line, index in site.address
+              if index > 0
+                br
+              = line

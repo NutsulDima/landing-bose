@@ -1,0 +1,8 @@
+//- Section heading; `block` adds markup after the text. The level and the id are optional.
+mixin section-title(text, opts)
+  -
+    const o = opts || {}
+    const tag = 'h' + (o.level || 2)
+  #{tag}.section-title(class=o.class, id=o.id)
+    = text
+    block

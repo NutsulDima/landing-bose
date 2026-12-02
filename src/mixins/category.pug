@@ -1,0 +1,6 @@
+//- Category: a row of two photos (wide + narrow, in the order of the layout) and a title.
+mixin category(category, mix)
+  li.category(class=mix)
+    each photo in category.photos
+      +photo(photo.name, photo.alt, { crop: photo.crop, blend: photo.blend, art: photo.art, sizes: categorySizes, class: `category__photo category__photo--${photo.shape}` })
+    h3.category__title= category.title
