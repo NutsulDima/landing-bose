@@ -1,0 +1,37 @@
+@use '../abstracts' as *;
+
+@layer components {
+  // "Why buy direct from Bose": the heading and the text side by side from the tablet up
+  .why-buy {
+    &__title {
+      grid-column: 1 / -1;
+
+      @include mq(md) {
+        grid-column: 1 / span 3;
+      }
+
+      @include mq(lg) {
+        grid-column: 1 / span 5;
+      }
+    }
+
+    &__text {
+      grid-column: 1 / -1;
+      margin-top: 32px;
+
+      @include mq(md) {
+        grid-column: 4 / span 3;
+        margin-top: 0;
+      }
+
+      @include mq(lg) {
+        grid-column: 6 / span 5;
+      }
+    }
+
+    &__paragraph {
+      margin-top: 40px;
+      line-height: 27px;
+    }
+  }
+}

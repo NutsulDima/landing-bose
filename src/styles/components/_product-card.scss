@@ -1,0 +1,21 @@
+@layer components {
+  // Product card. Its position comes from the parent block (a mix, e.g. recommended__item).
+  .product-card {
+    display: flex;
+    flex-direction: column;
+
+    &__name {
+      margin-top: 32px;
+      font-weight: 700;
+    }
+
+    &__type {
+      margin-top: 8px;
+    }
+
+    &__price {
+      margin-top: 12px;
+      font-weight: 700;
+    }
+  }
+}

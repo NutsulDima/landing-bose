@@ -1,0 +1,29 @@
+@use '../abstracts' as *;
+
+@layer components {
+  // Contact details: label and value pairs
+  .contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    &__label {
+      font-size: rem(14);
+      color: var(--color-label);
+    }
+
+    &__value {
+      margin-top: 8px;
+      color: var(--color-text-soft);
+    }
+
+    &__link {
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      &:hover {
+        text-decoration-line: underline;
+      }
+    }
+  }
+}

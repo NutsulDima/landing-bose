@@ -1,0 +1,28 @@
+@use '../abstracts' as *;
+
+@layer components {
+  // Phone icon; from the tablet up the number appears next to it on hover
+  .phone-link {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    color: var(--color-text);
+
+    &__number {
+      display: none;
+      font-size: rem(12);
+      font-weight: 700;
+      line-height: 16px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    @include mq(md) {
+      &:hover &__number,
+      &:focus-visible &__number {
+        display: block;
+      }
+    }
+  }
+}

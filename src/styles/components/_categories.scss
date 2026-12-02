@@ -1,0 +1,36 @@
+@use '../abstracts' as *;
+
+@layer components {
+  // "Browse Bose products by category": the asymmetric gallery and the "View all" button
+  .categories {
+    &__title {
+      margin-bottom: var(--title-gap);
+
+      @include title-columns;
+    }
+
+    &__list {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      row-gap: var(--block-gap);
+    }
+
+    &__item {
+      grid-column: 1 / -1;
+    }
+
+    &__more {
+      grid-column: 1 / -1;
+      margin-top: var(--block-gap);
+
+      @include mq(md) {
+        grid-column: 2 / span 4;
+      }
+
+      @include mq(lg) {
+        grid-column: 5 / span 4;
+      }
+    }
+  }
+}

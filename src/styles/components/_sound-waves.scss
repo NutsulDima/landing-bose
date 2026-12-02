@@ -1,0 +1,8 @@
+@layer components {
+  .sound-waves {
+    width: var(--waves-w);
+    height: var(--waves-h);
+    color: var(--color-text);
+    fill: currentcolor;
+  }
+}

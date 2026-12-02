@@ -1,0 +1,35 @@
+@use '../abstracts' as *;
+
+@layer components {
+  // The header lies over the hero image (and over the menu overlay)
+  .header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 5;
+
+    &__inner {
+      align-items: center;
+      height: var(--header-h);
+    }
+
+    &__logo {
+      grid-column: 1 / span 1;
+
+      @include mq(md) {
+        grid-column: 1 / span 3;
+      }
+    }
+
+    &__actions {
+      display: flex;
+      grid-column: 2 / -1;
+      gap: var(--header-gap);
+      align-items: center;
+      justify-self: end;
+
+      @include mq(md) {
+        grid-column: 4 / -1;
+      }
+    }
+  }
+}

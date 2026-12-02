@@ -1,0 +1,14 @@
+@layer components {
+  .logo {
+    display: block;
+    width: var(--logo-w);
+    height: var(--logo-h);
+
+    &__img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: left center;
+    }
+  }
+}

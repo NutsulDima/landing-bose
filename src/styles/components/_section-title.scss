@@ -1,0 +1,9 @@
+@layer components {
+  .section-title {
+    font-size: var(--fs-title);
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    letter-spacing: -1.5px;
+  }
+}

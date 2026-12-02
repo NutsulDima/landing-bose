@@ -1,0 +1,51 @@
+@use '../abstracts' as *;
+
+@layer components {
+  // Row of the gallery: two photos (wide + narrow) and a title below. The rows use the same
+  // columns as the page grid (subgrid): 8 + 4 of 12 on the desktop, 4 + 2 of 6 on the tablet,
+  // 1 + 1 of 2 on the mobile (square photos).
+  .category {
+    display: grid;
+    grid-template-columns: subgrid;
+    row-gap: 16px;
+
+    &__photo--wide {
+      --photo-ratio: 1;
+
+      grid-column: span 1;
+
+      @include mq(md) {
+        --photo-ratio: 392 / 184;
+
+        grid-column: span 4;
+      }
+
+      @include mq(lg) {
+        --photo-ratio: 672 / 324;
+
+        grid-column: span 8;
+      }
+    }
+
+    &__photo--narrow {
+      --photo-ratio: 1;
+
+      grid-column: span 1;
+
+      @include mq(md) {
+        grid-column: span 2;
+      }
+
+      @include mq(lg) {
+        grid-column: span 4;
+      }
+    }
+
+    &__title {
+      grid-column: 1 / -1;
+      font-size: var(--fs-category);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+  }
+}

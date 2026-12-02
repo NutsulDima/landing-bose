@@ -1,0 +1,12 @@
+@layer components {
+  // The footer is the full-width banner photo (fixed height, see $scale)
+  .footer {
+    display: block;
+
+    &__photo {
+      --photo-ratio: auto;
+
+      height: var(--banner-h);
+    }
+  }
+}

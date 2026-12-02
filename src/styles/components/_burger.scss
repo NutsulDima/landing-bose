@@ -1,0 +1,21 @@
+@layer components {
+  // Link that opens the menu; the icon changes on hover and focus
+  .burger {
+    display: inline-flex;
+    color: var(--color-text);
+
+    &__icon--hover {
+      display: none;
+    }
+
+    &:hover &__icon--default,
+    &:focus-visible &__icon--default {
+      display: none;
+    }
+
+    &:hover &__icon--hover,
+    &:focus-visible &__icon--hover {
+      display: block;
+    }
+  }
+}

@@ -1,0 +1,41 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+@layer components {
+  // A photo in a box: the image is positioned by the crop copied from Figma
+  // (--crop-w / --crop-h / --crop-x / --crop-y, in percent of the box).
+  .photo {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--photo-ratio, 1);
+
+    &__img {
+      position: absolute;
+      top: calc(var(--crop-y) * 1%);
+      left: calc(var(--crop-x) * 1%);
+      width: calc(var(--crop-w) * 1%);
+      max-width: none;
+      height: calc(var(--crop-h) * 1%);
+      object-fit: cover;
+    }
+
+    &__img--multiply {
+      mix-blend-mode: multiply;
+    }
+  }
+
+  // One modifier per photo: .photo--product-1, .photo--speakers-wide, ... (see $crops)
+  @each $name, $breakpoints in $crops {
+    .photo--#{$name} {
+      @include crop(map.get($breakpoints, 'sm'));
+
+      @include mq(md) {
+        @include crop(map.get($breakpoints, 'md'));
+      }
+
+      @include mq(lg) {
+        @include crop(map.get($breakpoints, 'lg'));
+      }
+    }
+  }
+}

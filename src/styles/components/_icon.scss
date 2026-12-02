@@ -1,0 +1,9 @@
+@layer components {
+  // SVG icon from the sprite; the colour comes from the text colour (currentColor in the symbol)
+  .icon {
+    flex-shrink: 0;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    fill: currentcolor;
+  }
+}

@@ -1,0 +1,11 @@
+@layer components {
+  .benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    &__item {
+      font-weight: 700;
+    }
+  }
+}

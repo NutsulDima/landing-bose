@@ -1,0 +1,52 @@
+@use '../abstracts' as *;
+
+@layer components {
+  // "Contact us": the form (5 of 12 columns) and the contact details (3 of 12 columns)
+  .contact-us {
+    &__title {
+      grid-column: 1 / -1;
+      margin-bottom: 48px;
+
+      @include mq(md) {
+        grid-column: 2 / span 4;
+      }
+
+      @include mq(lg) {
+        grid-column: 5 / span 4;
+      }
+    }
+
+    &__form {
+      display: flex;
+      flex-direction: column;
+      grid-column: 1 / -1;
+      gap: 16px;
+
+      @include mq(md) {
+        grid-column: 1 / span 3;
+      }
+
+      @include mq(lg) {
+        grid-column: 1 / span 5;
+      }
+    }
+
+    &__submit {
+      margin-top: 16px;
+    }
+
+    &__details {
+      grid-column: 1 / -1;
+      margin-top: 48px;
+
+      @include mq(md) {
+        grid-column: 4 / span 3;
+        margin-top: 0;
+      }
+
+      @include mq(lg) {
+        grid-column: 8 / span 3;
+      }
+    }
+  }
+}

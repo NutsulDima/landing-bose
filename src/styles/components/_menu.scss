@@ -1,0 +1,100 @@
+@use '../abstracts' as *;
+
+@layer components {
+  // Full-screen menu without JavaScript: it is visible while its id is the :target of the URL
+  .menu {
+    --menu-top: 32px;
+
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: none;
+    overflow-y: auto;
+    background: var(--color-menu);
+
+    @include mq(md) {
+      --menu-top: 56px;
+    }
+
+    &:target {
+      display: block;
+    }
+
+    &__body {
+      padding-top: calc(var(--header-h) + var(--menu-top));
+      padding-bottom: 48px;
+    }
+
+    &__list {
+      display: flex;
+      flex-direction: column;
+      grid-column: 1 / -1;
+      gap: 32px;
+      align-items: flex-start;
+    }
+
+    &__link {
+      position: relative;
+      display: block;
+      font-size: rem(22);
+      font-weight: 700;
+      line-height: 22px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+
+      // the underline of the hovered item
+      &::after {
+        content: '';
+        position: absolute;
+        inset: calc(100% + 8px) 0 auto;
+        height: 1px;
+        background: currentcolor;
+        opacity: 0;
+        transition: opacity var(--duration-fast);
+      }
+
+      &:hover::after,
+      &:focus-visible::after {
+        opacity: 1;
+      }
+    }
+
+    &__contact {
+      display: flex;
+      flex-direction: column;
+      grid-column: 1 / -1;
+      align-items: flex-start;
+      margin-top: 40px;
+    }
+
+    &__phone {
+      font-size: rem(16);
+      font-weight: 700;
+      line-height: 27px;
+      text-transform: uppercase;
+    }
+
+    &__call {
+      position: relative;
+      margin-top: 16px;
+      font-size: rem(12);
+      font-weight: 700;
+      line-height: 16px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: calc(100% + 8px) 0 auto;
+        height: 1px;
+        background: currentcolor;
+      }
+    }
+  }
+
+  // the open menu locks the scrolling of the page behind it
+  :root:has(.menu:target) {
+    overflow: hidden;
+  }
+}

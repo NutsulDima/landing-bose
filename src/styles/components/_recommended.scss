@@ -1,0 +1,32 @@
+@use '../abstracts' as *;
+
+@layer components {
+  // "Recommended": three cards - 4 of 12 columns each on the desktop, one 4-column card
+  // (offset by one column) on the tablet, the full width (2 of 2 columns) on the mobile.
+  .recommended {
+    &__title {
+      margin-bottom: var(--title-gap);
+
+      @include title-columns;
+    }
+
+    &__list {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      row-gap: 40px;
+    }
+
+    &__item {
+      grid-column: 1 / -1;
+
+      @include mq(md) {
+        grid-column: 2 / span 4;
+      }
+
+      @include mq(lg) {
+        grid-column: span 4;
+      }
+    }
+  }
+}
