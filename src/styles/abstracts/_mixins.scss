@@ -34,6 +34,11 @@
 
 // Crop of a photo inside its box: width/height/left/top in percent of the box (taken from Figma).
 @mixin crop($values) {
+  // Prettier wraps the values as (a b c d,), which Sass reads as a list with one element
+  @if list.separator($values) == comma {
+    $values: list.nth($values, 1);
+  }
+
   --crop-w: #{list.nth($values, 1)};
   --crop-h: #{list.nth($values, 2)};
   --crop-x: #{list.nth($values, 3)};
