@@ -3,7 +3,7 @@ section.hero
   +picture('hero', hero.alt, { class: 'hero__img', sizes: '100vw', eager: true })
   .hero__inner.grid
     .hero__content
-      +sound-waves(hero.waves)(class='hero__waves')
+      +sound-waves(hero.waves).hero__waves
       h1.hero__title
         each line, index in hero.title
           if index > 0

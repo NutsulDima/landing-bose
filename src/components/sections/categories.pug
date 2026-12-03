@@ -1,6 +1,9 @@
-section.categories.page__section#categories(aria-labelledby='categories-title')
+section#categories.categories.page__section(aria-labelledby='categories-title')
   .grid
-    +section-title('Browse Bose products by category', { class: 'categories__title', id: 'categories-title' })
+    +section-title('Browse Bose products by category', {
+      class: 'categories__title',
+      id: 'categories-title',
+    })
     ul.categories__list
       each category in categories
         +category(category, 'categories__item')

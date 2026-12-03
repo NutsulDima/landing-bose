@@ -2,5 +2,11 @@
 mixin category(category, mix)
   li.category(class=mix)
     each photo in category.photos
-      +photo(photo.name, photo.alt, { crop: photo.crop, blend: photo.blend, art: photo.art, sizes: categorySizes, class: `category__photo category__photo--${photo.shape}` })
+      +photo(photo.name, photo.alt, {
+        crop: photo.crop,
+        blend: photo.blend,
+        art: photo.art,
+        sizes: categorySizes,
+        class: `category__photo category__photo--${photo.shape}`,
+      })
     h3.category__title= category.title

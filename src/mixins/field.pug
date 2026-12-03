@@ -3,6 +3,21 @@ mixin field(field, mix)
   label.visually-hidden(for=field.id)= field.label
   case field.tag
     when 'textarea'
-      textarea.field.field--textarea(class=mix, id=field.id, name=field.name, placeholder=field.label, rows='6', required)
+      textarea.field.field--textarea(
+        class=mix,
+        id=field.id,
+        name=field.name,
+        placeholder=field.label,
+        rows='6',
+        required
+      )
     default
-      input.field(class=mix, id=field.id, name=field.name, type=field.type, placeholder=field.label, autocomplete=field.autocomplete, required)
+      input.field(
+        class=mix,
+        id=field.id,
+        name=field.name,
+        type=field.type,
+        placeholder=field.label,
+        autocomplete=field.autocomplete,
+        required
+      )

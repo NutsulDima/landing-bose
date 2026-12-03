@@ -10,7 +10,7 @@ html(lang='en')
       meta(name='description', content=site.description)
     title
       block title
-        | #{site.name}
+        | #{ site.name }
     block styles
       include ../includes/fonts
       link(rel='stylesheet', href='/src/styles/main.scss')
@@ -20,6 +20,6 @@ html(lang='en')
     include ../components/header
     include ../components/menu
     .page
-      main.page__main#main
+      main#main.page__main
         block content
       include ../components/footer

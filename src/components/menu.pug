@@ -1,13 +1,13 @@
 //- Menu overlay without JavaScript: it is shown while its id is the :target of the URL.
 //- Opening: a link to #menu. Closing: the close icon, or any link to a section (the target changes).
-nav.menu#menu(aria-label='Main menu')
+nav#menu.menu(aria-label='Main menu')
   .header
     .header__inner.grid
       a.logo.header__logo(href='#top', aria-label='Bose, back to the top')
         +picture('logo', '', { class: 'logo__img', sizes: '188px', eager: true })
       .header__actions
         a.close-link(href='#top', aria-label='Close menu')
-          +icon('close')(class='close-link__icon')
+          +icon('close').close-link__icon
   .menu__body.grid
     ul.menu__list
       each item in navItems

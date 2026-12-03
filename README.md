@@ -126,5 +126,3 @@ scripts/        fetch-figma-assets.mjs, images.mjs
 - W3C Validator: ![W3C](docs/w3c.png)
 - PageSpeed Insights, mobile: ![mobile](docs/pagespeed-mobile.png)
 - PageSpeed Insights, desktop: ![desktop](docs/pagespeed-desktop.png)
-
-

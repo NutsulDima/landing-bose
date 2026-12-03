@@ -17,7 +17,23 @@ mixin picture(name, alt, opts)
       each art in o.art || []
         each ext in ['avif', 'webp']
           source(type=`image/${ext}`, media=art.media, srcset=srcset(art.name, ext), sizes=sizes)
-        source(type=`image/${fallbackExt(art.name) === 'png' ? 'png' : 'jpeg'}`, media=art.media, srcset=srcset(art.name, fallbackExt(art.name)), sizes=sizes)
+        source(
+          type=`image/${fallbackExt(art.name) === 'png' ? 'png' : 'jpeg'}`,
+          media=art.media,
+          srcset=srcset(art.name, fallbackExt(art.name)),
+          sizes=sizes
+        )
       each ext in ['avif', 'webp']
         source(type=`image/${ext}`, srcset=srcset(name, ext), sizes=sizes)
-      img(class=o.class, src=fallback(name), srcset=srcset(name, fallbackExt(name)), sizes=sizes, alt=alt, width=info(name).width, height=info(name).height, loading=o.eager ? undefined : 'lazy', fetchpriority=o.eager ? 'high' : undefined, decoding='async')
+      img(
+        class=o.class,
+        src=fallback(name),
+        srcset=srcset(name, fallbackExt(name)),
+        sizes=sizes,
+        alt=alt,
+        width=info(name).width,
+        height=info(name).height,
+        loading=o.eager ? undefined : 'lazy',
+        fetchpriority=o.eager ? 'high' : undefined,
+        decoding='async'
+      )
